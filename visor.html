@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visor del malo</title>
+<style>
+body{margin:0;background:#05060a;overflow:hidden;font:14px system-ui}
+canvas{display:block}
+#botones{position:fixed;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+button{background:#14151a;color:#ece6c8;border:1px solid #55502f;padding:9px 13px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#e3c62b;color:#14151a}
+</style>
+</head>
+<body>
+<p id="aviso" style="position:fixed;inset:0;margin:auto;height:max-content;max-width:520px;padding:20px;color:#ece6c8;font-size:17px;line-height:1.5">Cargando el modelo…</p>
+<script>
+var aviso = document.getElementById('aviso');
+if (location.protocol === 'file:') aviso.textContent = 'Esta página no funciona con doble clic. Abre una terminal en la carpeta, ejecuta "npm install" y "npm run dev", y entra en http://localhost:5173/visor.html';
+addEventListener('error', function (e) { if (aviso && e.message) aviso.textContent = 'Error: ' + e.message; });
+addEventListener('unhandledrejection', function (e) { if (aviso) aviso.textContent = 'Error: ' + (e.reason && e.reason.message || e.reason); });
+</script>
+<div id="botones"></div>
+<script type="module" src="/src/visor.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIERRO 24</title>
+<link rel="stylesheet" href="/src/ui/estilos.css">
+</head>
+<body>
+<canvas id="juego"></canvas>
+<p id="aviso">Cargando el gimnasio…</p>
+<script>
+// Si se abre con Go Live o con doble clic, el juego no puede cargar Three.js: se explica qué hacer.
+addEventListener('error', function (e) {
+  var aviso = document.getElementById('aviso');
+  if (!aviso || !/module specifier/i.test(e.message || '') && location.protocol !== 'file:') return;
+  aviso.textContent = 'Así no se puede abrir el juego. En la terminal, dentro de la carpeta del juego, ejecuta "npm run dev" y entra en http://localhost:5173/';
+}, true);
+</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

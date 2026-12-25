@@ -1,0 +1,7 @@
+node_modules
+dist
+.vercel
+.claude
+.env*
+# Fotos del local real: solo son para mirarlas, no se publican
+referencias

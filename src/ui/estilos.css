@@ -1,0 +1,172 @@
+:root {
+  --amarillo: #e3c62b;
+  --crema: #ece6c8;
+  --fondo: #0b0c12d9;
+  --rojo: #ff4a36;
+}
+body {
+  margin: 0;
+  background: #05060a;
+  color: var(--crema);
+  font: 15px/1.5 system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+[hidden] { display: none !important; }
+#juego { display: block; width: 100vw; height: 100vh; touch-action: none; }
+#aviso { position: fixed; inset: 0; margin: auto; height: max-content; text-align: center; font-size: 18px; }
+#aviso.abajo { inset: 0 0 auto; padding: 8px; font-size: 14px; background: var(--fondo); pointer-events: none; z-index: 3; }
+
+button {
+  padding: 10px 14px;
+  background: var(--fondo);
+  color: var(--crema);
+  border: 1px solid #5a5433;
+  border-radius: 3px;
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+}
+button:hover { border-color: var(--amarillo); }
+button:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 2px; }
+button[aria-pressed=true] { background: var(--amarillo); color: #14151a; border-color: var(--amarillo); }
+kbd { margin-left: 6px; padding: 0 5px; border: 1px solid currentColor; border-radius: 3px; font: 12px ui-monospace, Consolas, monospace; opacity: 0.7; }
+
+/* Recepción. El contenedor deja pasar el ratón; los botones no. */
+#hud, #monitor { position: fixed; inset: 0; pointer-events: none; }
+#hud button, #monitor button { pointer-events: auto; }
+#hora { position: absolute; top: 16px; right: 22px; text-align: right; line-height: 1.15; }
+#hora strong { display: block; font: 600 34px ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+#bateria { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); text-align: center; text-shadow: 0 1px 3px #000; }
+#bateria strong { font-variant-numeric: tabular-nums; }
+#bateria.baja strong { color: var(--rojo); }
+#gasto { display: flex; gap: 4px; justify-content: center; }
+#gasto i { width: 16px; height: 9px; background: #ffffff1f; }
+#gasto i.activa { background: #5fcf7f; }
+#gasto i.activa:nth-child(n+3) { background: var(--amarillo); }
+#gasto i.activa:nth-child(n+5) { background: var(--rojo); }
+.mandos { position: absolute; bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+.mandos.izquierda { left: 18px; }
+.mandos.derecha { right: 18px; }
+#abrir-monitor, #cerrar-monitor { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); }
+#hud.con-monitor .mandos, #hud.con-monitor #abrir-monitor, #hud.con-monitor #hora { visibility: hidden; }
+#hud.sin-bateria > :not(#hora) { visibility: hidden; }
+#hud.sin-camaras #abrir-monitor { opacity: 0.45; text-decoration: line-through; pointer-events: none; }
+#hud.sin-camaras:has(#boton-rojo:not([hidden])) #abrir-monitor { display: none; }
+#boton-rojo { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); border-color: var(--rojo); }
+#boton-rojo[aria-pressed=true] { background: var(--rojo); border-color: var(--rojo); color: #14151a; }
+#hud.apagon :is([data-luz], #abrir-monitor) { visibility: hidden; }
+
+button:disabled { opacity: 0.55; cursor: default; border-color: #5a5433; }
+.mandos.ajenos::before { content: 'Compañero'; font-size: 13px; text-shadow: 0 1px 3px #000; }
+.mandos.ajenos kbd { display: none; }
+.mandos.derecha.ajenos { text-align: right; }
+
+@media (max-width: 520px) { kbd { display: none; } }
+
+/* Monitor de cámaras */
+#monitor { visibility: hidden; border: 2px solid #ffffff2e; margin: 10px; }
+#monitor.abierto { visibility: visible; }
+#datos-camara { position: absolute; left: 18px; top: 12px; display: flex; gap: 18px; align-items: center; font: 18px ui-monospace, Consolas, monospace; text-transform: uppercase; text-shadow: 0 1px 3px #000; }
+.grabando::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 50%; background: var(--rojo); }
+#sin-senal { position: absolute; inset: 0; margin: auto; height: max-content; text-align: center; font: 600 34px ui-monospace, Consolas, monospace; letter-spacing: 4px; visibility: hidden; }
+#monitor.abierto.cortada #sin-senal { visibility: visible; }
+#mapa { position: absolute; right: 20px; bottom: 20px; height: min(380px, 62vh); aspect-ratio: 12 / 25; }
+#mapa svg { width: 100%; height: 100%; }
+#mapa rect { fill: #0b0c12b8; stroke: #ece6c899; stroke-width: 0.08; }
+#mapa .bloque { fill: #1f2350cc; }
+#mapa .puesto { fill: #e3c62bcc; }
+#mapa .columna { fill: #ece6c899; stroke: none; }
+#mapa text { font-size: 1.3px; font-weight: 700; text-anchor: middle; fill: #14151a; }
+#mapa button { position: absolute; width: 30px; height: 30px; padding: 0; transform: translate(-50%, -50%); font-weight: 600; }
+
+#mapa .averiada { color: var(--rojo); border-color: var(--rojo); text-decoration: line-through; }
+#mapa .malo { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--rojo); transform: translate(-50%, -50%); }
+
+#subtitulos { position: fixed; left: 0; right: 0; bottom: 140px; margin: 0; text-align: center; font-size: 18px; text-shadow: 0 1px 4px #000, 0 0 2px #000; pointer-events: none; }
+
+/* Menús, notas y finales */
+.en-menu :is(#hud, #escena, #monitor, #subtitulos, #mensaje, #cartel) { display: none; }
+#pantalla { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; overflow: auto; background: #05060ad9; z-index: 2; }
+#pantalla .caja { max-width: 460px; }
+#pantalla h1 { margin: 0 0 18px; font: 600 clamp(40px, 8vw, 68px)/1 Impact, "Arial Narrow", sans-serif; letter-spacing: 2px; color: var(--amarillo); }
+#pantalla p { margin: 0 0 12px; }
+#pantalla .aviso { color: var(--amarillo); }
+#pantalla .botones { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 26px; }
+#pantalla .botones button { min-width: 230px; text-align: left; font-size: 17px; }
+/* El menú deja a la vista la recepción por la derecha */
+#pantalla.menu, #pantalla.desde-menu { place-items: center start; padding-left: 7vw; background: linear-gradient(90deg, #05060af2 20%, #05060a80 48%, #05060a1f 75%); }
+#pantalla.menu .caja { max-width: 340px; }
+#pantalla.derrota { background: #120204f0; }
+#pantalla.derrota h1 { color: var(--rojo); }
+#pantalla.superada, #pantalla.nota, #pantalla.final { background: #05060a; }
+#pantalla.superada h1 { font: 600 clamp(80px, 18vw, 170px)/1 ui-monospace, Consolas, monospace; color: var(--rojo); }
+#pantalla.nota p:not(.aviso), #pantalla.final p:not(.aviso) { font: 19px/1.6 Georgia, serif; }
+
+#opciones label { display: flex; align-items: center; gap: 14px; min-height: 40px; }
+#opciones span { width: 150px; }
+#opciones input { accent-color: var(--amarillo); }
+#opciones input[type=range] { width: 170px; }
+#opciones input[type=checkbox] { width: 20px; height: 20px; }
+#opciones output { font-variant-numeric: tabular-nums; }
+
+#entrar-sala { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+#entrar-sala label { display: grid; gap: 6px; }
+#entrar-sala input { width: 170px; padding: 8px 12px; box-sizing: border-box; background: #05060a; color: var(--crema); border: 1px solid #5a5433; border-radius: 3px; font: 600 24px ui-monospace, Consolas, monospace; letter-spacing: 4px; text-transform: uppercase; }
+#entrar-sala input:focus-visible { outline: 2px solid var(--amarillo); }
+#entrar-sala button { height: 46px; }
+#entrar-sala p { flex-basis: 100%; min-height: 1.5em; }
+#pantalla #codigo-sala { margin: 4px 0 16px; font: 600 56px/1.1 ui-monospace, Consolas, monospace; letter-spacing: 8px; user-select: text; }
+
+#mensaje { position: fixed; top: 20px; left: 20px; width: min(340px, 58vw); padding: 12px 16px; background: var(--fondo); border-left: 3px solid var(--amarillo); }
+#mensaje strong { font-size: 13px; color: var(--amarillo); }
+#mensaje p { margin: 4px 0 10px; font-size: 16px; }
+#mensaje button { padding: 5px 10px; font-size: 13px; }
+
+/* Escenas */
+#escena { position: fixed; inset: 0; pointer-events: none; border-block: 9vh solid #000; }
+#escena[hidden] { display: none; }
+#escena i { position: absolute; inset: -9vh 0; background: #000; }
+#escena p { position: absolute; left: 24px; bottom: 14px; margin: 0; font: 18px ui-monospace, Consolas, monospace; text-shadow: 0 1px 3px #000; }
+#escena blockquote { position: absolute; inset: auto 12% 52px; margin: 0; text-align: center; font-size: 21px; line-height: 1.35; text-shadow: 0 1px 4px #000, 0 0 3px #000; }
+#escena blockquote strong { display: block; font-size: 14px; color: var(--amarillo); }
+#escena button { position: absolute; right: 24px; bottom: 14px; z-index: 1; pointer-events: auto; }
+
+/* Salida andando */
+#paseo { position: fixed; inset: auto 0 22px; text-align: center; pointer-events: none; text-shadow: 0 1px 4px #000, 0 0 2px #000; }
+#paseo p { margin: 0 0 4px; font-size: 20px; }
+#paseo i { display: inline-block; font-style: normal; color: var(--amarillo); }
+#paseo small { font-size: 14px; }
+#paseo b { font-weight: 600; color: var(--amarillo); }
+@media (hover: none) { #paseo b { display: none; } }
+#paseo button { pointer-events: auto; margin: 10px auto 0; }
+#recoger { display: block; border-color: var(--amarillo); font-size: 17px; }
+#andar { position: absolute; right: 22px; bottom: 0; padding: 22px; }
+@media (hover: hover) and (pointer: fine) { #andar { display: none; } }
+.en-menu #paseo { display: none; }
+
+#cartel { position: fixed; inset: 0; margin: auto; height: max-content; text-align: center; pointer-events: none; text-shadow: 0 2px 12px #000; animation: cartel 4s ease-in-out both; }
+#monitor.abierto ~ #cartel { visibility: hidden; }
+#cartel strong { display: block; font: 600 60px/1.1 Impact, "Arial Narrow", sans-serif; letter-spacing: 3px; color: var(--amarillo); }
+#cartel span { font: 24px ui-monospace, Consolas, monospace; }
+@keyframes cartel { 0%, 100% { opacity: 0; } 15%, 75% { opacity: 1; } }
+
+#debug {
+  position: fixed;
+  left: 10px;
+  top: 52px;
+  margin: 0;
+  padding: 8px 12px;
+  background: #05060acc;
+  font: 12px/1.6 ui-monospace, Consolas, monospace;
+  white-space: pre;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Con las cámaras abiertas, el mensaje baja para no tapar el nombre de la cámara */
+#monitor.abierto ~ #mensaje { top: 62px; }
+@media (max-width: 520px) {
+  #mensaje, #monitor.abierto ~ #mensaje { top: 84px; }
+  #mapa { bottom: 130px; height: min(380px, 48vh); }
+}
